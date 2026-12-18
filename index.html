@@ -863,6 +863,8 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
 
 .tgv{display:inline-flex;align-items:center;gap:6px;color:var(--up)!important;background:rgba(61,214,140,.08)!important;border:1px solid rgba(61,214,140,.22)}
 .tgv i{width:6px;height:6px;border-radius:50%;background:var(--up)}
+
+.ct{justify-content:flex-start!important}
 </style>
 </head>
 <body>
@@ -892,8 +894,8 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
   <div class="hero-top">
   <svg class="hcurve" id="hcurve" aria-hidden="true"></svg>
   <div class="fp fp1"><i></i><span>Mejor mes · <b data-k="best"></b></span></div>
-  <div class="fp fp2"><i></i><span>US30 · tesis principal</span></div>
-  <div class="fp fp3"><i></i><span>Mejor trimestre<b data-k="q"></b></span></div>
+  <div class="fp fp2"><i></i><span>Análisis macro · top-down</span></div>
+  <div class="fp fp3"><i></i><span>Mejor trimestre · <b data-k="q"></b></span></div>
   <div class="fp fp4"><i></i><span>Drawdown máx · <b data-k="dd"></b></span></div>
   <div class="fp5">PAMM Master · INFINOX</div>
   <div class="hin">
@@ -956,15 +958,15 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
 
 <section class="sec" id="metodologia"><div class="c">
   <div class="head-row"><div><div class="kick">Metodología</div><h2>Entender el mercado, no adivinarlo.</h2></div>
-  <p class="lead">Tres pasos, un instrumento de convicción y una gestión de riesgo que contiene cada pérdida dentro de un drawdown controlado.</p></div>
+  <p class="lead">Una tesis macroeconómica de arriba hacia abajo, confirmada con el flujo de opciones y ejecutada con una gestión de riesgo que contiene cada pérdida.</p></div>
   <div class="mgrid rv">
     <article class="mbox">
       <div class="mbh"><span class="mbk">Proceso</span><span class="live"><i></i>En operación</span></div>
-      <div class="mchips"><span>US30 · instrumento principal</span><span>Flujo de opciones</span><span>Swing hasta 90 días</span><span>Exploración en tamaño reducido</span></div>
+      <div class="mchips"><span>Análisis macroeconómico top-down</span><span>Flujo de opciones</span><span>Índices bursátiles</span><span>Swing hasta 90 días</span></div>
       <ol class="msteps">
-        <li><em>01</em><div><b>Lectura de flujo de opciones</b><p>Posicionamiento institucional como señal de entrada.</p></div><span class="st"><i></i>Activo</span></li>
-        <li><em>02</em><div><b>Entrada con tesis en US30</b><p>Construcción de posición en fases, sin prisa por el resultado.</p></div><span class="st"><i></i>Activo</span></li>
-        <li><em>03</em><div><b>Gestión con trailing hasta 90 días</b><p>Ganadores que se dejan correr; pérdidas contenidas en tamaño.</p></div><span class="st"><i></i>Activo</span></li>
+        <li><em>01</em><div><b>Lectura macroeconómica</b><p>Tasas, inflación, empleo y ciclo económico definen la tesis de dirección.</p></div><span class="st"><i></i>Activo</span></li>
+        <li><em>02</em><div><b>Confirmación con flujo de opciones</b><p>El posicionamiento institucional valida el momento y el índice de entrada.</p></div><span class="st"><i></i>Activo</span></li>
+        <li><em>03</em><div><b>Ejecución en fases y trailing hasta 90 días</b><p>Ganadores que se dejan correr; pérdidas contenidas en tamaño.</p></div><span class="st"><i></i>Activo</span></li>
       </ol>
     </article>
     <article class="mbox">
@@ -1205,7 +1207,7 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
   // tarjetas de estrategia
   $("#cards").innerHTML = ["agr", "cons"].map(k => { const st = S[k], bi = st.g.indexOf(Math.max(...st.g)), pos = st.g.filter(v => v > 0).length;
     const [qv] = bestQ(st.g); return `<article class="card ${k}" id="card-${k}"><div class="ci">
-      <div class="ct"><span>US30 · swing</span><span class="tg tgv"><i></i>Verificado</span></div>
+      <div class="ct"><span class="tg tgv"><i></i>Verificado por Alpha</span></div>
       <h3>${st.report}</h3>
       <div class="spark" data-s="${k}"></div>
       <div class="cs cs2"><div><small>Aporte mínimo</small><strong class="num">${COND[1][k === "agr" ? 1 : 2]}</strong></div><div><small>Aporte máximo</small><strong class="num">${COND[2][k === "agr" ? 1 : 2]}</strong></div></div>
