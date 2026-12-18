@@ -837,6 +837,32 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
 .cs2 strong{font-size:26px!important;font-weight:600!important;letter-spacing:-.03em}
 .cs2 strong small{display:block;font-size:12.5px;font-weight:400;color:var(--d);letter-spacing:0;margin-top:4px}
 @media(max-width:400px){.cs2 strong{font-size:20px!important}.cs2>div+div{padding-left:14px}}
+
+/* año: columna limpia */
+.mtabh .yr{background:none!important;border-left:1px solid var(--b2)!important}
+.mtabh thead th.yr{color:var(--t)!important}
+.mtabh tbody tr:not(.bars) td.yr{font-size:13px!important;font-weight:600}
+.mtabh tbody tr:not(.bars) td.yr{color:var(--up)!important}
+.mtabh tbody tr.bars td.yr{border-bottom:1px solid var(--b)}
+/* curva viva */
+.fig .flow{stroke-dasharray:.07 .93;stroke-dashoffset:1;opacity:.55;animation:flow 3.6s linear infinite;mix-blend-mode:normal;stroke:rgba(255,255,255,.75)}
+@keyframes flow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.fig .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+.fig .pulse.p2{animation-delay:1.1s}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fig .flow,.fig .pulse{animation:none;display:none}}
+/* franja de cifras según la PAMM */
+.stats span b{font-weight:500;color:var(--t)}
+.stats>div{transition:background .4s}
+.stats>div.flash{animation:sflash .9s ease}
+@keyframes sflash{0%{background:rgba(61,107,255,.10)}100%{background:transparent}}
+.stats strong.up{color:var(--t)}.stats strong.dn{color:#FF8A8A}
+
+.stats span b{display:block;margin-top:2px;font-size:13px;color:#C7CEDB}
+.stats>div:last-child span b{display:inline}
+
+.tgv{display:inline-flex;align-items:center;gap:6px;color:var(--up)!important;background:rgba(61,214,140,.08)!important;border:1px solid rgba(61,214,140,.22)}
+.tgv i{width:6px;height:6px;border-radius:50%;background:var(--up)}
 </style>
 </head>
 <body>
@@ -867,7 +893,7 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
   <svg class="hcurve" id="hcurve" aria-hidden="true"></svg>
   <div class="fp fp1"><i></i><span>Mejor mes · <b data-k="best"></b></span></div>
   <div class="fp fp2"><i></i><span>US30 · tesis principal</span></div>
-  <div class="fp fp3"><i></i><span>Mejor trimestre · <b data-k="q"></b></span></div>
+  <div class="fp fp3"><i></i><span>Mejor trimestre<b data-k="q"></b></span></div>
   <div class="fp fp4"><i></i><span>Drawdown máx · <b data-k="dd"></b></span></div>
   <div class="fp5">PAMM Master · INFINOX</div>
   <div class="hin">
@@ -875,7 +901,7 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
     <button type="button" role="tab" data-pamm="agr" aria-selected="true"><i></i>PAMM SWING</button>
     <button type="button" role="tab" data-pamm="cons" aria-selected="false"><i></i>PAMM SWING CORE</button>
   </div>
-  <div class="hchip"><i></i><span><span class="hca" data-k="report"></span><span class="hca"> · </span><span data-k="hrisk"></span> · verificado por Alpha</span></div>
+  <div class="hchip"><i></i><span><span class="hca" data-k="report"></span><span class="hca"> · </span>Track record verificado por Alpha</span></div>
   <h1 class="hbig"><span class="hn num" id="heroNum">+35.29%</span> <span class="ht">acumulado</span> <br><span class="ht2">en 12 meses de gestión.</span></h1>
   <div class="cta"><a class="btn btn-w btn-lg" href="#estrategias" data-go-pamm>Acceder a la PAMM <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
 
@@ -915,11 +941,11 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
   </div>
 </div></section>
 
-<div class="c"><div class="stats rv">
-  <div><strong class="num" data-count="35.29" data-dec="2" data-pre="+" data-suf="%">+35.29%</strong><span>PAMM SWING · 2026</span></div>
-  <div><strong class="num" data-count="21.70" data-dec="2" data-pre="+" data-suf="%">+21.70%</strong><span>PAMM SWING CORE · 2026</span></div>
-  <div><strong class="num" data-count="3.70" data-dec="2" data-pre="−" data-suf="%">−3.70%</strong><span>Mayor drawdown mensual</span></div>
-  <div><strong class="num" data-count="12" data-dec="0" data-suf=" meses">12 meses</strong><span>De gestión en 2026</span></div>
+<div class="c"><div class="stats rv" id="stats">
+  <div><strong class="num" data-sk="gy">+35.29%</strong><span>Rentabilidad 2026<b data-k="report"></b></span></div>
+  <div><strong class="num up" data-sk="q">+30.03%</strong><span>Mejor trimestre<b data-k="qTxt"></b></span></div>
+  <div><strong class="num dn" data-sk="dd">−3.70%</strong><span>Drawdown máximo<b data-k="report"></b></span></div>
+  <div><strong class="num">12 meses</strong><span>De gestión en 2026</span></div>
 </div></div>
 
 <section class="sec" id="estrategias"><div class="c">
@@ -1097,6 +1123,8 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
     let ann = `<circle cx="${pts[imax][0]}" cy="${pts[imax][1]}" r="9" fill="rgba(242,208,107,.18)"/><circle cx="${pts[imax][0]}" cy="${pts[imax][1]}" r="4.5" fill="#F2D06B" stroke="#080C14" stroke-width="2"/>` + lab(imax, "Máx " + f(cg[imax]), "#F2D06B", true);
     if (cg[imin] < 0 && imin !== imax) ann += `<circle cx="${pts[imin][0]}" cy="${pts[imin][1]}" r="3.6" fill="#F26B6B" stroke="#080C14" stroke-width="1.5"/>` + lab(imin, "mín " + f(cg[imin]), "#F28A8A", false);
     if (imax !== n) ann += `<circle cx="${pts[n][0]}" cy="${pts[n][1]}" r="3.6" fill="#6FE3A6" stroke="#080C14" stroke-width="1.5"/>`;
+    const e = pts[n]; ann += `<circle class="pulse" cx="${e[0]}" cy="${e[1]}" r="5" fill="none" stroke="#6FE3A6" stroke-width="1.5"/><circle class="pulse p2" cx="${pts[imax][0]}" cy="${pts[imax][1]}" r="5" fill="none" stroke="#F2D06B" stroke-width="1.5"/>`;
+    s += `<path class="flow" pathLength="1" d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
     s += `<g class="${cls[1]}">${ann}</g><g id="hov" style="opacity:0"><line x1="0" x2="0" y1="${pt - 10}" y2="${gy1}" stroke="url(#vl)"/><circle id="hc" cx="0" r="5" fill="#fff" stroke="#080C14" stroke-width="2"/></g>`;
     fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${s}</svg><div class="tip" id="ht"><small id="hm"></small><div><b id="hg"></b><span id="hr"></span></div><small id="hn"></small></div>`;
     return { X, Y, pts, pl, pr, W, H, narrow, n };
@@ -1157,6 +1185,10 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
     const K = { report: st.report, name: st.name, best: f(st.g[bi]), bestTxt: LM[bi][0].toUpperCase() + LM[bi].slice(1) + " 2026", dd: "−" + maxDD(st.g).toFixed(2) + "%", thrTxt: `Umbral anual ${st.thr}%`, q: f(qv), qTxt: QN[qi] + " 2026", hrisk: st.risk.toLowerCase() };
     $$("[data-k]").forEach(el => { if (K[el.dataset.k] !== undefined && el.textContent !== K[el.dataset.k]) { el.textContent = K[el.dataset.k]; if (el.closest(".fp")) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); } } });
     $("#vchip").href = st.pdf;
+    { const SV = { gy: st.gy, q: qv, dd: -maxDD(st.g) };
+      $$("[data-sk]").forEach(el => { const to = SV[el.dataset.sk], from = el.dataset.v === undefined ? to : +el.dataset.v; el.dataset.v = to; if (from === to || reduce) { el.textContent = f(to); return; }
+        const t0 = performance.now(), tk = n => { const p = Math.min(1, (n - t0) / 800), e = 1 - Math.pow(1 - p, 3); el.textContent = f(from + (to - from) * e); if (p < 1 && +el.dataset.v === to) requestAnimationFrame(tk); }; requestAnimationFrame(tk);
+        el.parentElement.classList.remove("flash"); void el.offsetWidth; el.parentElement.classList.add("flash"); }); }
     const mx = Math.max(...st.g.map(Math.abs)), d0 = sceneIn ? .25 : 0;
     $("#mrow").innerHTML = st.g.map((v, i) => `<span data-i="${i}"><i style="height:${v ? Math.max(5, Math.abs(v) / mx * 100) : 3}%;background:${v < 0 ? '#F26B6B' : v > 0 ? '#3DD68C' : '#3A4356'};opacity:${v < 0 ? .85 : 1};animation-delay:${d0 + i * .05}s"></i></span>`).join("");
     $("#mlab").innerHTML = M.map(m => `<span>${m[0]}</span>`).join("");
@@ -1164,7 +1196,7 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
     const mP = Math.max(...st.g, .01), mN = Math.max(...st.g.map(v => -v), .01), rg = mP + mN, zb = Math.max(14, mN / rg * 100);
     const cell = (v, i, c) => `<td class="${c}" style="animation-delay:${.04 * i}s">${f(v)}</td>`;
     $("#mtab").innerHTML = `<colgroup><col style="width:88px">${M.map(() => "<col>").join("")}<col style="width:80px"></colgroup><thead><tr><th>2026</th>${M.map(m => `<th>${m}</th>`).join("")}<th class="yr">Año</th></tr></thead><tbody>
-      <tr class="bars"><td><span class="bl">Mensual</span></td>${st.g.map((v, i) => `<td><div class="bx" style="--zb:${zb}%"><i class="${cls(v)}" style="height:${v ? Math.max(2.5, Math.abs(v) / rg * 100) : 1.5}%;animation-delay:${.1 + i * .045}s"></i></div></td>`).join("")}<td class="yr yb"><div class="ybx"><b>${f(st.gy)}</b><small>año</small></div></td></tr>
+      <tr class="bars"><td><span class="bl">Mensual</span></td>${st.g.map((v, i) => `<td><div class="bx" style="--zb:${zb}%"><i class="${cls(v)}" style="height:${v ? Math.max(2.5, Math.abs(v) / rg * 100) : 1.5}%;animation-delay:${.1 + i * .045}s"></i></div></td>`).join("")}<td class="yr yb"></td></tr>
       <tr><td>Bruto</td>${st.g.map((v, i) => cell(v, i, cls(v))).join("")}<td class="yr" style="animation-delay:.5s">${f(st.gy)}</td></tr>
       <tr><td>Acumulado</td>${st.g.map((v, i) => cell(cm[i+1], i, "acc")).join("")}<td class="yr" style="animation-delay:.52s">${f(st.gy)}</td></tr></tbody>`;
     if (morph && view === "perf") morphTo(); else drawChart(); heroUpd();
@@ -1173,7 +1205,7 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
   // tarjetas de estrategia
   $("#cards").innerHTML = ["agr", "cons"].map(k => { const st = S[k], bi = st.g.indexOf(Math.max(...st.g)), pos = st.g.filter(v => v > 0).length;
     const [qv] = bestQ(st.g); return `<article class="card ${k}" id="card-${k}"><div class="ci">
-      <div class="ct"><span>US30 · swing</span><span class="tg">${st.risk}</span></div>
+      <div class="ct"><span>US30 · swing</span><span class="tg tgv"><i></i>Verificado</span></div>
       <h3>${st.report}</h3>
       <div class="spark" data-s="${k}"></div>
       <div class="cs cs2"><div><small>Aporte mínimo</small><strong class="num">${COND[1][k === "agr" ? 1 : 2]}</strong></div><div><small>Aporte máximo</small><strong class="num">${COND[2][k === "agr" ? 1 : 2]}</strong></div></div>
