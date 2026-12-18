@@ -896,6 +896,15 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
 
 .fig .tip{transition:opacity .18s ease,transform .2s cubic-bezier(.2,.8,.2,1)!important}
 #hov{transition:opacity .18s}
+
+.mseg{flex:none}.mseg button{height:30px}
+.qbars{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}
+.qbars .ib{grid-template-rows:auto 200px auto}
+.qbars .ib em{font-size:12px;text-align:center;white-space:normal}
+.qbars.ok .ib i{transform:none!important}
+.qbars:not(.ok) .ib i,.mgrid:not(.in) .qbars .ib i{transform:scaleY(0)!important}
+.istats b.dn{color:#FF8A8A}
+@media(max-width:560px){.qbars{grid-template-columns:1fr!important;gap:12px!important}.qbars .ib{grid-template-rows:none;grid-template-columns:96px minmax(0,1fr) 62px}.qbars .ib em{text-align:left;font-size:11.5px}.qbars:not(.ok) .ib i,.mgrid:not(.in) .qbars .ib i{transform:scaleX(0)!important}.mbh{align-items:flex-start}.mseg{width:100%}.mseg button{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -1009,10 +1018,11 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
       </ol>
     </article>
     <article class="mbox">
-      <div class="mbh"><span class="mbk">Contribución por instrumento</span><span class="mbt">PAMM SWING</span></div>
-      <p class="mbs">% del beneficio bruto por instrumento operado, sobre 66 operaciones cerradas.</p>
-      <div class="ibars" id="ibars"></div>
-      <div class="istats"><div><small>Operaciones</small><b class="num">66</b></div><div><small>Win rate</small><b class="num">50%</b></div><div><small>Ganancia / pérdida</small><b class="num">2.4 : 1</b></div></div>
+      <div class="mbh"><span class="mbk">Contribución por trimestre</span>
+        <div class="seg mseg" role="tablist" aria-label="Elegir PAMM"><button type="button" role="tab" data-pamm="agr" aria-selected="true"><i style="background:#F26B6B"></i>PAMM SWING</button><button type="button" role="tab" data-pamm="cons" aria-selected="false"><i style="background:#8FA7FF"></i>SWING CORE</button></div></div>
+      <p class="mbs">Rentabilidad bruta de cada trimestre de 2026, enlazada mes a mes. Fuente: informe verificado por Alpha.</p>
+      <div class="ibars qbars" id="ibars"></div>
+      <div class="istats" id="istats"></div>
     </article>
   </div>
 </div></section>
@@ -1240,7 +1250,7 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
       <tr class="bars"><td><span class="bl">Mensual</span></td>${st.g.map((v, i) => `<td><div class="bx" style="--zb:${zb}%"><i class="${cls(v)}" style="height:${v ? Math.max(2.5, Math.abs(v) / rg * 100) : 1.5}%;animation-delay:${.1 + i * .045}s"></i></div></td>`).join("")}<td class="yr yb"></td></tr>
       <tr><td>Bruto</td>${st.g.map((v, i) => cell(v, i, cls(v))).join("")}<td class="yr" style="animation-delay:.5s">${f(st.gy)}</td></tr>
       <tr><td>Acumulado</td>${st.g.map((v, i) => cell(cm[i+1], i, "acc")).join("")}<td class="yr" style="animation-delay:.52s">${f(st.gy)}</td></tr></tbody>`;
-    if (morph && view === "perf") morphTo(); else drawChart(); if (view === "cmp") drawCmp(); heroUpd();
+    if (morph && view === "perf") morphTo(); else drawChart(); if (view === "cmp") drawCmp(); drawContrib(); heroUpd();
   };
 
   // tarjetas de estrategia
@@ -1259,11 +1269,16 @@ h1.hbig{margin:26px auto 0;max-width:none;font-size:clamp(44px,min(6.7vw,11.6vh)
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g${col.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path class="sp-area" d="${smooth(p)}L${W-2},${H}L2,${H}Z" fill="url(#g${col.slice(1)})"/><path class="sp-line" pathLength="1" d="${smooth(p)}" fill="none" stroke="${col}" stroke-width="2"/></svg>`; };
   $$(".spark").forEach(el => { let w = 0; new ResizeObserver(() => { if (el.clientWidth === w) return; w = el.clientWidth; const st = S[el.dataset.s]; spark(el, st.g, st.col); }).observe(el); });
 
-  // contribución por instrumento
-  const INST = [["US30",101],["CL-OIL",29],["SPX500",4.5],["NAS100",-1.4],["EURUSD",-8.6],["XAUUSD",-25]];
-  { const hi = Math.max(...INST.map(x => x[1])), lo = Math.min(0, ...INST.map(x => x[1])), rg = hi - lo, zb = -lo / rg * 100;
-    $("#ibars").style.setProperty("--zb", zb + "%");
-    $("#ibars").innerHTML = INST.map(([n, v], i) => `<div class="ib ${v >= 0 ? "up" : "dn"}" style="--p:${Math.max(1.2, Math.abs(v) / rg * 100)}%;--d:${.15 + i * .09}s"><b class="num">${v > 0 ? "+" : "−"}${Math.abs(v)}%</b><span class="tr"><i></i></span><em>${n}</em></div>`).join(""); }
+  // contribución por trimestre (según la PAMM elegida)
+  const drawContrib = () => {
+    const st = S[cur], Q = [0, 1, 2, 3].map(q => (st.g.slice(q * 3, q * 3 + 3).reduce((c, r) => c * (1 + r / 100), 1) - 1) * 100);
+    const hi = Math.max(0, ...Q), lo = Math.min(0, ...Q), rg = (hi - lo) || 1, el = $("#ibars");
+    el.style.setProperty("--zb", (-lo / rg * 100) + "%");
+    el.innerHTML = Q.map((v, i) => `<div class="ib ${v >= 0 ? "up" : "dn"}" style="--p:${Math.max(1.5, Math.abs(v) / rg * 100)}%;--d:${.1 + i * .1}s"><b class="num">${f(v)}</b><span class="tr"><i></i></span><em>T${i + 1} · ${["Ene–Mar","Abr–Jun","Jul–Sep","Oct–Dic"][i]}</em></div>`).join("");
+    el.classList.remove("ok"); void el.offsetWidth; requestAnimationFrame(() => el.classList.add("ok"));
+    const pos = st.g.filter(v => v > 0).length, ops = st.g.filter(v => v !== 0).length, wm = Math.min(...st.g);
+    $("#istats").innerHTML = `<div><small>Meses con operaciones</small><b class="num">${ops} de 12</b></div><div><small>Meses positivos</small><b class="num">${pos} de ${ops}</b></div><div><small>Peor mes</small><b class="num dn">${f(wm)}</b></div>`;
+  };
   // pasos
   $("#steps").innerHTML = STEPS.map((s, i) => `<div class="step"><div class="ico"><svg viewBox="0 0 20 20" fill="none">${ICONS[i]}</svg></div><small>Paso ${i + 1}</small><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join("");
   // FAQ
